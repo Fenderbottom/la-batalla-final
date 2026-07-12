@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Jugar | La Batalla Final</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <main id="gameWrap"><canvas id="game" width="1600" height="900"></canvas></main>
+  <div id="gameTopBar">
+    <button id="exitButton" type="button" aria-label="Volver a la página principal y los puntajes">← Salir</button>
+    <span id="playerLabel">Jugador</span>
+  </div>
+  <div id="energyHud" aria-label="Energía de disparo">
+    <span>Energía</span><div><i id="energyFill"></i></div><b id="energyValue">100</b>
+  </div>
+  <div id="mobileControls" aria-label="Controles táctiles">
+    <div class="leftControls">
+      <button class="controlBtn mirror" data-key="a" aria-label="Atrás"><img src="assets/ui/control-forward.png" alt=""></button>
+      <button class="controlBtn" data-key="d" aria-label="Adelante"><img src="assets/ui/control-forward.png" alt=""></button>
+    </div>
+    <div class="rightControls">
+      <button class="controlBtn" data-key="w" aria-label="Saltar"><img src="assets/ui/control-jump.png" alt=""></button>
+      <button class="controlBtn" data-key="j" aria-label="Golpear"><img src="assets/ui/control-punch.png" alt=""></button>
+      <button class="controlBtn" data-key="k" aria-label="Disparar"><img src="assets/ui/control-shoot.png" alt=""></button>
+    </div>
+  </div>
+  <button id="startButton" type="button">Start</button>
+  <section id="victoryMenu" class="victoryMenu hidden" aria-label="Menú posterior a la victoria">
+    <div class="celebrationStage">
+      <img id="celebrationFrame" src="assets/xwarrior/celebration/1.webp" alt="XWarrior celebrando">
+    </div>
+    <div class="victoryOptions">
+      <p>Campaña completada</p>
+      <h1>Elige tu próxima batalla</h1>
+      <button class="victoryPrimary" data-campaign type="button">Jugar campaña completa</button>
+      <div class="practiceGrid">
+        <button data-practice="gusano" type="button">Gusano</button>
+        <button data-practice="miondado" type="button">Miondado</button>
+        <button data-practice="maburro" type="button">Maburro</button>
+        <button data-practice="doctor" type="button">Doctor Loco</button>
+        <button data-practice="sapa" type="button">Sapa Mayor</button>
+      </div>
+      <small>Modo práctica: sus puntos no se suman al ranking oficial.</small>
+      <a href="index.html#ranking" data-exit-to-index>Volver al ranking</a>
+    </div>
+  </section>
+  <button id="jefaButton" type="button" aria-label="Activar La Jefa">
+    <img src="assets/ui/button-jefa.png" alt="">
+    <span id="jefaStatus">Jefa 0/2000</span>
+  </button>
+  <button id="pauseButton" type="button" aria-label="Pausa"><img src="assets/ui/control-pause.png" alt=""></button>
+  <button id="restartButton" aria-label="Reiniciar juego">REJUGAR</button>
+
+  <section id="enemyIntro" class="gameOverlay hidden" aria-live="polite">
+    <img id="enemyIntroImage" alt="">
+    <article id="enemyIntroCard" class="enemyIntroCard hidden">
+      <div class="enemyCopy">
+        <span>Enemigo detectado</span>
+        <h1 id="enemyIntroName"></h1>
+        <p id="enemyIntroDescription"></p>
+        <dl>
+          <div><dt>Ataque</dt><dd id="enemyIntroAttack"></dd></div>
+          <div><dt>Debilidad</dt><dd id="enemyIntroWeakness"></dd></div>
+          <div><dt>Destino</dt><dd id="enemyIntroDestiny"></dd></div>
+        </dl>
+      </div>
+      <img id="enemyIntroCharacter" alt="">
+    </article>
+    <div class="countdown"><span>La batalla comienza en</span><strong id="countdownValue">10</strong></div>
+    <button id="skipIntro" type="button">Saltar presentación</button>
+  </section>
+  <section id="pauseOverlay" class="gameOverlay hidden">
+    <img src="assets/ui/logo.png" alt="La Batalla Final">
+    <h1>Pausa</h1>
+    <button id="resumeButton" class="greenButton" type="button">Continuar</button>
+    <a href="index.html#ranking" data-exit-to-index>Salir al ranking</a>
+  </section>
+  <div id="scoreToast" class="scoreToast hidden"></div>
+
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script src="game-core.js"></script>
+  <script src="game-integration.js"></script>
+</body>
+</html>

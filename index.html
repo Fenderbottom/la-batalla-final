@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061129">
+  <meta name="description" content="La Batalla Final: la batalla por Venezuela. Regístrate, juega y compite en la clasificación.">
+  <title>La Batalla Final | La batalla por Venezuela</title>
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <header class="siteHeader">
+    <a class="brand" href="#inicio" aria-label="La Batalla Final">
+      <img src="assets/ui/logo.png" alt="La Batalla Final">
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="#proposito">Prop&oacute;sito</a>
+      <a href="#enemigos">Enemigos</a>
+      <a href="#ranking">Ranking</a>
+      <button class="navLogin" id="openAuth" type="button">Ingresar</button>
+      <button class="navLogin hidden" id="logoutButton" type="button">Salir</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="heroShade"></div>
+      <div class="heroCopy">
+        <p class="eyebrow">Juego de acción arcade</p>
+        <img class="heroLogo" src="assets/ui/logo.png" alt="La Batalla Final">
+        <p class="tagline">La batalla por Venezuela</p>
+        <p class="heroText">Enfrenta cinco niveles, derrota a cada enemigo y lleva tu mejor puntaje a la clasificación.</p>
+        <div class="heroActions">
+          <button class="primaryButton" id="playButton" type="button">Jugar ahora</button>
+          <a class="secondaryButton" href="#ranking">Ver clasificación</a>
+        </div>
+        <p class="sessionStatus" id="sessionStatus">Regístrate o inicia sesión para jugar y guardar tus puntos.</p>
+      </div>
+      <img class="heroFighter" src="assets/xwarrior/guard.png" alt="" aria-hidden="true">
+    </section>
+
+    <section class="section manifesto" id="proposito">
+      <div class="manifestoCopy">
+        <p class="eyebrow">Memoria y resistencia</p>
+        <h1>Un desahogo contra la tiran&iacute;a</h1>
+        <p>La Batalla Final nace como un espacio simb&oacute;lico para drenar la rabia, rebelarse contra la tiran&iacute;a y recordar que quienes ejercen la represi&oacute;n no son eternos: sus d&iacute;as est&aacute;n contados.</p>
+        <p>Es tambi&eacute;n un homenaje a quienes ya no est&aacute;n y murieron buscando la libertad. Su memoria nos recuerda que jugar no sustituye la lucha por recuperar la democracia: la acompa&ntilde;a, la mantiene viva y nos exige no rendirnos.</p>
+      </div>
+    </section>
+
+    <section class="section enemies" id="enemigos">
+      <div class="sectionHeading">
+        <p class="eyebrow">Cinco combates</p>
+        <h1>Conoce a tus enemigos</h1>
+      </div>
+      <div class="enemyGrid">
+        <article class="enemyCard wormCard">
+          <div class="enemyArt"><img src="assets/worm/idle_01.png" alt="Gusano"></div>
+          <div><span>Nivel 1</span><h2>Gusano</h2><p>Lengua tóxica. Ataca con baba, gritos y embestidas.</p></div>
+        </article>
+        <article class="enemyCard mionCard">
+          <div class="enemyArt"><img src="assets/miondado/idle.png" alt="Miondado"></div>
+          <div><span>Nivel 2</span><h2>Miondado</h2><p>Jefe pesado. Usa mazo, carga y pisotón.</p></div>
+        </article>
+        <article class="enemyCard mabCard">
+          <div class="enemyArt"><img src="assets/maburro/idle1.png" alt="Maburro"></div>
+          <div><span>Nivel 3</span><h2>Maburro</h2><p>Ataca con cadenas, refuerzos y patadas.</p></div>
+        </article>
+        <article class="enemyCard doctorCard">
+          <div class="enemyArt"><img src="assets/doctor-loco/idle/1.webp" alt="Doctor Loco"></div>
+          <div><span>Nivel 4</span><h2>Doctor Loco</h2><p>Operador de laboratorio. Ataca con rayos de manipulación.</p></div>
+        </article>
+        <article class="enemyCard sapaCard">
+          <div class="enemyArt"><img src="assets/sapa-mayor/idle/1.webp" alt="La Sapa Mayor"></div>
+          <div><span>Boss final</span><h2>La Sapa Mayor</h2><p>Voz venenosa. Ataca con lengua tóxica y saltos.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section rankingSection" id="ranking">
+      <div class="sectionHeading">
+        <p class="eyebrow">Salón de campeones</p>
+        <h1>Tabla de posiciones</h1>
+        <p>Los correos nunca aparecen públicamente. Solo se muestra el alias elegido por cada jugador.</p>
+      </div>
+      <div class="scoreboard">
+        <div class="scoreHead"><span>#</span><span>Jugador</span><span>Nivel</span><span>Puntaje</span></div>
+        <div id="scoreRows" aria-live="polite"></div>
+      </div>
+      <p class="rankingNote" id="rankingNote">Cargando clasificación…</p>
+    </section>
+
+    <section class="section rules">
+      <div>
+        <p class="eyebrow">Cómo competir</p>
+        <h1>Golpea, carga y dispara</h1>
+      </div>
+      <ol>
+        <li><strong>Regístrate</strong><span>Usa un correo válido y crea un alias público.</span></li>
+        <li><strong>Completa la partida</strong><span>Los puñetazos recargan la energía de disparo.</span></li>
+        <li><strong>Sube al ranking</strong><span>Guardamos tu mejor puntaje y revisamos resultados anómalos.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <img src="assets/ui/logo.png" alt="La Batalla Final">
+    <p>© 2026 La Batalla Final. Los premios estarán sujetos a reglas, elegibilidad y validación de puntajes.</p>
+  </footer>
+
+  <dialog id="authDialog">
+    <button class="closeDialog" id="closeAuth" type="button" aria-label="Cerrar">×</button>
+    <div class="authBrand"><img src="assets/ui/logo.png" alt=""><p>Entra a la batalla</p></div>
+    <div class="authTabs" role="tablist">
+      <button class="active" data-auth-tab="login" type="button">Ingresar</button>
+      <button data-auth-tab="signup" type="button">Registrarme</button>
+    </div>
+    <form id="loginForm" class="authForm">
+      <label>Nombre de jugador<input name="alias" type="text" autocomplete="nickname" minlength="3" maxlength="20" required></label>
+      <label>Contraseña<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+      <button class="primaryButton" type="submit">Ingresar</button>
+    </form>
+    <form id="signupForm" class="authForm hidden">
+      <label>Alias público<input name="alias" type="text" autocomplete="nickname" minlength="3" maxlength="20" pattern="[A-Za-z0-9_áéíóúÁÉÍÓÚñÑ -]+" required></label>
+      <label>Contraseña<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label class="consent"><input name="terms" type="checkbox" required><span>Acepto las <a href="reglas.html" target="_blank">reglas de participación</a> y la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>
+      <button class="primaryButton" type="submit">Crear cuenta</button>
+    </form>
+    <p class="authMessage" id="authMessage" aria-live="polite"></p>
+    <p class="privacyCopy">Tu correo se usa para identificar tu cuenta y contactar posibles ganadores. No se publica en la clasificación.</p>
+  </dialog>
+
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

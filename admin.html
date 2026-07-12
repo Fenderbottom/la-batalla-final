@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Estadisticas | La Batalla Final</title>
+  <style>
+    :root{color-scheme:dark;font-family:Arial,sans-serif;background:#07101a;color:#f4f8ff}
+    *{box-sizing:border-box}body{margin:0;background:#07101a}main{max-width:1100px;margin:auto;padding:34px 20px 60px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:30px}h1{margin:0;font-size:clamp(28px,5vw,52px)}p{color:#a9bed2}
+    button{border:0;border-radius:4px;background:#0b74d1;color:#fff;padding:12px 18px;font-weight:800;cursor:pointer}.status{min-height:24px;color:#ffd45d}
+    .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.card,.panel{background:#101d2a;border:1px solid #29445c;border-radius:6px;padding:18px}.card span{display:block;color:#a9bed2;font-size:13px;text-transform:uppercase}.card strong{display:block;font-size:30px;margin-top:10px}
+    .panels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}h2{font-size:18px;margin:0 0 14px}table{width:100%;border-collapse:collapse}td{padding:8px 0;border-bottom:1px solid #263c50;color:#c9d7e5}td:last-child{text-align:right;color:#fff;font-weight:800}
+    @media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.panels{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<main>
+  <header><div><h1>Estadisticas del juego</h1><p>Panel privado de actividad y rendimiento.</p></div><button id="refresh">Actualizar</button></header>
+  <div id="status" class="status">Cargando...</div>
+  <section class="cards">
+    <div class="card"><span>Partidas iniciadas</span><strong id="gamesStarted">-</strong></div>
+    <div class="card"><span>Partidas terminadas</span><strong id="gamesFinished">-</strong></div>
+    <div class="card"><span>Jugadores por alias</span><strong id="registeredPlayers">-</strong></div>
+    <div class="card"><span>Puntaje promedio</span><strong id="averageScore">-</strong></div>
+    <div class="card"><span>Abandonos</span><strong id="abandonments">-</strong></div>
+  </section>
+  <section class="panels">
+    <div class="panel"><h2>Niveles alcanzados</h2><table id="levels"></table></div>
+    <div class="panel"><h2>Dispositivos</h2><table id="devices"></table></div>
+    <div class="panel"><h2>Paises aproximados</h2><table id="countries"></table></div>
+  </section>
+</main>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const status = message => $("status").textContent = message;
+  const table = (id, rows, key) => $(id).innerHTML = (rows || []).map(row => `<tr><td>${row[key] || "Sin dato"}</td><td>${Number(row.total || row.starts || 0).toLocaleString("es-VE")}</td></tr>`).join("") || "<tr><td>Sin datos</td><td>0</td></tr>";
+  let adminToken = sessionStorage.getItem("lbf_admin_token") || "";
+  async function load(){
+    status("Cargando estadisticas...");
+    try{
+      if(!adminToken){ adminToken = prompt("Introduce la clave privada del panel:") || ""; sessionStorage.setItem("lbf_admin_token", adminToken); }
+      const response = await fetch("/api/stats", {headers:{Accept:"application/json","x-admin-token":adminToken}});
+      if(!response.ok) throw new Error(response.status === 403 ? "Esta cuenta no tiene permiso para ver el panel." : "No se pudo consultar la base de datos.");
+      const data = await response.json(); const s = data.summary || {};
+      $("gamesStarted").textContent = Number(s.games_started || 0).toLocaleString("es-VE");
+      $("gamesFinished").textContent = Number(s.games_finished || 0).toLocaleString("es-VE");
+      $("registeredPlayers").textContent = Number(s.registered_players || 0).toLocaleString("es-VE");
+      $("averageScore").textContent = Math.round(Number(s.average_score || 0)).toLocaleString("es-VE");
+      $("abandonments").textContent = Number(s.abandonments || 0).toLocaleString("es-VE");
+      table("levels", data.levels, "level"); table("devices", data.devices, "device"); table("countries", data.countries, "country");
+      status("Actualizado correctamente.");
+    }catch(error){ status(error.message); }
+  }
+  $("refresh").addEventListener("click", load); load();
+</script>
+</body>
+</html>
